@@ -1,0 +1,113 @@
+{% extends 'base/base.html' %}
+{% block title %}About EduPlatform{% endblock %}
+{% block content %}
+
+<!-- About Hero Section -->
+<section class="py-20 relative">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h1 class="text-5xl font-bold mb-6">
+      <span class="gradient-text">About EduPlatform</span>
+    </h1>
+    <p class="text-xl text-gray-300 leading-relaxed">
+      Empowering learners worldwide with premium educational content and flexible learning experiences.
+    </p>
+  </div>
+</section>
+
+<!-- About Content -->
+<section class="pb-20">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+      <!-- Mission Statement -->
+      <div class="glass-dark rounded-2xl p-8 border border-white/10">
+        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-4">Our Mission</h2>
+        <p class="text-gray-300 leading-relaxed">
+          EduPlatform is an innovative educational video platform designed to bridge the gap between expert instructors and eager learners. We believe that quality education should be accessible to everyone, anywhere, at any time.
+        </p>
+      </div>
+      
+      <!-- Vision Statement -->
+      <div class="glass-dark rounded-2xl p-8 border border-white/10">
+        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-white mb-4">Our Vision</h2>
+        <p class="text-gray-300 leading-relaxed">
+          To create a world where learning knows no boundaries, where students can access world-class education through cutting-edge technology, and where instructors can share their expertise with a global audience.
+        </p>
+      </div>
+    </div>
+    
+    <!-- Key Features -->
+    <div class="mb-16">
+      <h2 class="text-3xl font-bold text-center mb-12">
+        <span class="gradient-text">What Makes Us Different</span>
+      </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- M-Pesa Integration -->
+        <div class="glass-dark rounded-2xl p-6 border border-white/10 text-center hover-lift">
+          <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">M-Pesa Integration</h3>
+          <p class="text-gray-400">
+            Seamless payments through M-Pesa make our platform accessible to learners across Kenya and beyond.
+          </p>
+        </div>
+        
+        <!-- Flexible Learning -->
+        <div class="glass-dark rounded-2xl p-6 border border-white/10 text-center hover-lift">
+          <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Flexible Learning</h3>
+          <p class="text-gray-400">
+            Learn at your own pace with both subscription-based and one-time purchase options.
+          </p>
+        </div>
+        
+        <!-- Expert Instructors -->
+        <div class="glass-dark rounded-2xl p-6 border border-white/10 text-center hover-lift">
+          <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-1a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Expert Instructors</h3>
+          <p class="text-gray-400">
+            Learn from industry professionals and experienced educators who are passionate about sharing knowledge.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="text-center glass-dark rounded-2xl p-8 border border-white/10">
+      <h3 class="text-2xl font-bold text-white mb-4">Ready to Start Learning?</h3>
+      <p class="text-gray-400 mb-6">Join thousands of learners who are already advancing their skills with EduPlatform.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/courses/" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 hover:scale-105">
+          Browse Courses
+        </a>
+        <a href="/payments/pricing/" class="glass border border-white/20 text-white px-8 py-3 rounded-lg hover:border-white/40 transition-all duration-200 hover:scale-105">
+          View Pricing
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

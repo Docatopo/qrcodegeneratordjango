@@ -1,0 +1,38 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+{% load socialaccount %}
+
+{% block head_title %}{% trans "Sign In" %}{% endblock head_title %}
+
+{% block inner_content %}
+<!-- Header Section -->
+<section class="py-12 relative">
+  <div class="max-w-2xl mx-auto px-4 relative">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="gradient-text">Sign In with Google</span>
+      </h1>
+      <p class="text-xl text-gray-400 max-w-lg mx-auto">
+        {% trans "Sign in with your Google account" %}
+      </p>
+    </div>
+    
+    <!-- Social Login Form -->
+    <div class="glass-dark rounded-2xl p-8 border border-white/10 max-w-md mx-auto">
+      <div class="text-center">
+        <p class="text-gray-300 mb-6">
+          {% blocktrans with provider.name as provider_name %}You are about to sign in using a third party account from {{ provider_name }}.{% endblocktrans %}
+        </p>
+        
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="w-full bg-gradient-to-r from-red-500 to-red-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-red-600 hover:to-red-700 transition-all duration-300 hover:scale-105">
+            {% trans "Continue with Google" %}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock inner_content %}

@@ -1,0 +1,73 @@
+{% extends 'base/base.html' %}
+{% block title %}Payment History{% endblock %}
+{% block content %}
+
+<!-- Payment History Section -->
+<section class="py-12 relative">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-white mb-2">Payment History</h1>
+      <p class="text-gray-400">View your transaction history and receipts</p>
+    </div>
+    
+    <div class="glass-dark rounded-2xl border border-white/10 overflow-hidden">
+      <!-- Table Header -->
+      <div class="hidden md:grid grid-cols-12 gap-4 px-6 py-4 border-b border-white/10 bg-white/5">
+        <div class="col-span-3 text-gray-300 font-medium">Date</div>
+        <div class="col-span-3 text-gray-300 font-medium">Type</div>
+        <div class="col-span-3 text-gray-300 font-medium">Amount</div>
+        <div class="col-span-3 text-gray-300 font-medium">M-Pesa Receipt</div>
+      </div>
+      
+      <!-- Table Body -->
+      <div class="divide-y divide-white/10">
+        {% for payment in payments %}
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-4 hover:bg-white/5 transition-colors duration-200">
+          <div class="md:col-span-3">
+            <div class="text-gray-400 text-sm mb-1 md:hidden">Date</div>
+            <div class="text-white">{{ payment.created_at|date:"M j, Y g:i A" }}</div>
+          </div>
+          <div class="md:col-span-3">
+            <div class="text-gray-400 text-sm mb-1 md:hidden">Type</div>
+            <div class="text-white">
+              <span class="glass px-3 py-1 rounded-full text-xs font-medium {% if payment.type == 'subscription' %}text-blue-400{% else %}text-green-400{% endif %}">
+                {{ payment.get_type_display }}
+              </span>
+            </div>
+          </div>
+          <div class="md:col-span-3">
+            <div class="text-gray-400 text-sm mb-1 md:hidden">Amount</div>
+            <div class="text-white font-medium">{{ payment.currency }} {{ payment.amount }}</div>
+          </div>
+          <div class="md:col-span-3">
+            <div class="text-gray-400 text-sm mb-1 md:hidden">M-Pesa Receipt</div>
+            <div class="font-mono text-sm {% if payment.mpesa_receipt %}text-blue-400{% else %}text-gray-500{% endif %}">
+              {{ payment.mpesa_receipt|default:"-" }}
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="px-6 py-12 text-center">
+          <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+          </svg>
+          <h3 class="text-xl font-semibold text-white mb-2">No payment history</h3>
+          <p class="text-gray-400">You haven't made any payments yet</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    
+    <!-- Back Link -->
+    <div class="mt-6">
+      <a href="/dashboard/" class="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors duration-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span>Back to Dashboard</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

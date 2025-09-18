@@ -1,0 +1,150 @@
+{% extends 'base/base.html' %}
+{% block title %}Processing Payment{% endblock %}
+{% block content %}
+
+<!-- Payment Processing Section -->
+<section class="py-12 relative">
+  <div class="max-w-2xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold mb-4">
+        <span class="gradient-text">Processing Payment</span>
+      </h1>
+      <p class="text-xl text-gray-400">
+        Please complete the payment on your phone
+      </p>
+    </div>
+    
+    <div class="glass-dark rounded-2xl p-8 border border-white/10 max-w-md mx-auto">
+      <!-- Loading Spinner -->
+      <div class="mb-8">
+        <div class="relative mx-auto w-24 h-24">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full animate-pulse"></div>
+          </div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-12 h-12 border-4 border-white rounded-full animate-spin border-t-transparent"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Instructions -->
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-white mb-3">Check your phone!</h2>
+        <p class="text-gray-300">
+          Enter your M-Pesa PIN to complete the payment
+        </p>
+      </div>
+      
+      <!-- Status Message -->
+      <div id="status-message" class="mb-6">
+        <div class="glass rounded-xl p-4 border border-white/10">
+          <p class="text-gray-400 text-center">
+            <svg class="w-5 h-5 text-blue-400 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Waiting for payment confirmation...
+          </p>
+        </div>
+      </div>
+      
+      <!-- Transaction Details -->
+      <div class="glass rounded-xl p-4 border border-white/10 mb-6">
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between">
+            <span class="text-gray-400">Transaction Reference:</span>
+            <span class="text-white font-medium">{{ transaction.reference }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Amount:</span>
+            <span class="text-green-400 font-medium">KES {{ transaction.amount }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Cancel Link -->
+      <div class="text-center">
+        <a href="/payments/pricing/" class="inline-flex items-center space-x-2 text-gray-400 hover:text-white transition-colors duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          <span>Cancel and return</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+</style>
+
+<script>
+// Poll for payment status
+let pollCount = 0;
+const maxPolls = 60; // 2 minutes max
+
+function checkStatus() {
+  if (pollCount >= maxPolls) {
+    document.getElementById('status-message').innerHTML = 
+      '<div class="glass rounded-xl p-4 border border-red-500/30 bg-red-500/10">' +
+        '<p class="text-red-400 text-center">' +
+          '<svg class="w-5 h-5 text-red-400 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>' +
+          '</svg>' +
+          'Payment timeout. Please try again.' +
+        '</p>' +
+      '</div>';
+    return;
+  }
+  
+  pollCount++;
+  
+  fetch('/payments/check-status/{{ transaction.id }}/', {
+    headers: {'X-Requested-With': 'XMLHttpRequest'}
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'success') {
+      document.getElementById('status-message').innerHTML = 
+        '<div class="glass rounded-xl p-4 border border-green-500/30 bg-green-500/10">' +
+          '<p class="text-green-400 text-center">' +
+            '<svg class="w-5 h-5 text-green-400 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>' +
+            '</svg>' +
+            'Payment successful!' +
+          '</p>' +
+        '</div>';
+      setTimeout(() => {
+        window.location.href = '/dashboard/';
+      }, 2000);
+    } else if (data.status === 'failed') {
+      document.getElementById('status-message').innerHTML = 
+        '<div class="glass rounded-xl p-4 border border-red-500/30 bg-red-500/10">' +
+          '<p class="text-red-400 text-center">' +
+            '<svg class="w-5 h-5 text-red-400 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>' +
+            '</svg>' +
+            'Payment failed: ' + (data.result_desc || 'Unknown error') +
+          '</p>' +
+        '</div>';
+    } else {
+      // Still pending, continue polling
+      setTimeout(checkStatus, 2000);
+    }
+  })
+  .catch(error => {
+    console.error('Error checking status:', error);
+    setTimeout(checkStatus, 2000);
+  });
+}
+
+// Start polling after 3 seconds
+setTimeout(checkStatus, 3000);
+</script>
+
+{% endblock %}

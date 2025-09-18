@@ -1,0 +1,43 @@
+{% extends 'base/base.html' %}
+{% block title %}Payment Canceled{% endblock %}
+{% block content %}
+
+<!-- Payment Canceled Section -->
+<section class="py-12 relative">
+  <div class="max-w-2xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h1 class="text-4xl font-bold mb-4">
+        <span class="gradient-text">Payment Canceled</span>
+      </h1>
+      <p class="text-xl text-gray-400">
+        Your transaction was not completed
+      </p>
+    </div>
+    
+    <div class="glass-dark rounded-2xl p-8 border border-white/10 max-w-md mx-auto">
+      <!-- Cancel Icon -->
+      <div class="mb-6">
+        <div class="w-24 h-24 bg-gradient-to-r from-orange-500 to-red-600 rounded-full flex items-center justify-center mx-auto">
+          <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Cancel Message -->
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-white mb-3">Payment Canceled</h2>
+        <p class="text-gray-300">
+          You can try again anytime. Your account has not been charged.
+        </p>
+      </div>
+      
+      <!-- Pricing Link -->
+      <a href="/payments/pricing/" class="block w-full text-center bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover:scale-105">
+        Back to Pricing
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+
+{% block head_title %}{% trans "Confirm Email Address" %}{% endblock head_title %}
+
+{% block inner_content %}
+<!-- Header Section -->
+<section class="py-12 relative">
+  <div class="max-w-2xl mx-auto px-4 relative">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="gradient-text">Confirm Email</span>
+      </h1>
+    </div>
+    
+    <!-- Confirmation Message -->
+    <div class="glass-dark rounded-2xl p-8 border border-white/10 max-w-md mx-auto">
+      {% if confirmation %}
+        {% user_display confirmation.email_address.user as user_display %}
+        <p class="text-gray-300 mb-6 text-center">
+          {% blocktrans with confirmation.email_address.email as email %}Please confirm that <a href="mailto:{{ email }}" class="text-blue-400 hover:text-blue-300">{{ email }}</a> is an email address for user {{ user_display }}.{% endblocktrans %}
+        </p>
+        
+        <form method="post" action="{% url 'account_confirm_email' confirmation.key %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover:scale-105">
+            {% trans 'Confirm' %}
+          </button>
+        </form>
+      {% else %}
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </div>
+          
+          <h2 class="text-2xl font-bold text-white mb-4">
+            {% trans "Invalid Confirmation Link" %}
+          </h2>
+          
+          <p class="text-gray-300 mb-6">
+            {% blocktrans %}This email confirmation link expired or is invalid. Please <a href="{{ signup_url }}" class="text-blue-400 hover:text-blue-300">sign up</a> again.{% endblocktrans %}
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock inner_content %}

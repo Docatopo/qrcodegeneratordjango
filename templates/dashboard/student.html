@@ -1,0 +1,181 @@
+{% extends 'base/base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+
+<!-- Header Section -->
+<section class="py-16 relative">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold mb-2">
+        <span class="gradient-text">Welcome back,</span>
+        <span class="text-white">{{ user.first_name|default:user.email|truncatechars:20 }}</span>
+      </h1>
+      <p class="text-xl text-gray-400">Continue your learning journey</p>
+    </div>
+    
+    <!-- Main Dashboard Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left Column - Courses and Continue Watching -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- My Courses Section -->
+        <div>
+          <h2 class="text-2xl font-semibold text-white mb-6 flex items-center space-x-2">
+            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <span>My Courses</span>
+          </h2>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {% for e in enrollments %}
+            <a href="/course/{{ e.course.id }}/" class="group glass-dark rounded-2xl p-6 border border-white/10 hover:border-white/20 hover-lift transition-all duration-300">
+              <div class="flex items-center space-x-3 mb-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h3 class="font-semibold text-white group-hover:text-blue-400 transition-colors duration-200">{{ e.course.title }}</h3>
+                  <p class="text-gray-400 text-sm">Continue learning</p>
+                </div>
+              </div>
+            </a>
+            {% empty %}
+            <div class="col-span-full">
+              <div class="glass-dark rounded-2xl p-8 border border-white/10 text-center">
+                <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <h3 class="text-xl font-semibold text-white mb-2">No courses yet</h3>
+                <p class="text-gray-400 mb-4">Start your learning journey today</p>
+                <a href="/courses/" class="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 hover:scale-105">
+                  <span>Browse Courses</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        
+        <!-- Continue Watching Section -->
+        <div>
+          <h2 class="text-2xl font-semibold text-white mb-6 flex items-center space-x-2">
+            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Continue Watching</span>
+          </h2>
+          
+          <div class="space-y-3">
+            {% for p in continue_map %}
+            <a href="/watch/{{ p.video.id }}/" class="group flex items-center space-x-4 glass-dark rounded-xl p-4 border border-white/10 hover:border-white/20 transition-all duration-300">
+              <div class="w-12 h-12 bg-gradient-to-r from-green-500/20 to-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-green-400 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-medium text-white group-hover:text-green-400 transition-colors duration-200">{{ p.video.title }}</h3>
+                <p class="text-gray-400 text-sm">{{ p.video.course.title }}</p>
+              </div>
+              <svg class="w-5 h-5 text-gray-400 group-hover:text-white group-hover:translate-x-1 transition-all duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            {% empty %}
+            <div class="glass-dark rounded-xl p-6 border border-white/10 text-center">
+              <svg class="w-12 h-12 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <p class="text-gray-400">Nothing to continue yet</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column - Sidebar -->
+      <div class="space-y-6">
+        <!-- Subscription Card -->
+        <div class="glass-dark rounded-2xl p-6 border border-white/10">
+          <div class="flex items-center space-x-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-white">Subscription</h3>
+          </div>
+          
+          <div class="space-y-3">
+            <div class="flex items-center space-x-2">
+              <div class="w-2 h-2 bg-{% if user.subscription_status %}green{% else %}gray{% endif %}-400 rounded-full"></div>
+              <span class="text-{% if user.subscription_status %}green{% else %}gray{% endif %}-400 font-medium">{{ user.subscription_status|default:"Free"|title }}</span>
+            </div>
+            
+            {% if user.subscription_end_date %}
+            <p class="text-gray-400 text-sm">Valid until: {{ user.subscription_end_date|date:"M j, Y" }}</p>
+            {% endif %}
+            
+            <a href="/payments/pricing/" class="inline-flex items-center space-x-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-4 py-2 rounded-lg hover:from-green-700 hover:to-green-800 transition-all duration-200 hover:scale-105 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+              </svg>
+              <span>Upgrade with M-Pesa</span>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Recent Payments Card -->
+        <div class="glass-dark rounded-2xl p-6 border border-white/10">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-white">Recent Payments</h3>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            {% for p in payments %}
+            <div class="flex items-center justify-between py-2 border-b border-white/10 last:border-b-0">
+              <div>
+                <span class="text-white text-sm">{{ p.get_type_display }}</span>
+                <p class="text-gray-400 text-xs">{{ p.created_at|date:"M j" }}</p>
+              </div>
+              <span class="text-green-400 font-semibold text-sm">KES {{ p.amount }}</span>
+            </div>
+            {% empty %}
+            <div class="text-center py-4">
+              <svg class="w-8 h-8 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              </svg>
+              <p class="text-gray-400 text-sm">No payments yet</p>
+            </div>
+            {% endfor %}
+          </div>
+          
+          {% if payments %}
+          <div class="mt-4 pt-4 border-t border-white/10">
+            <a href="/payments/history/" class="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors duration-200 text-sm">
+              <span>View all payments</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

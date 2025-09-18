@@ -1,0 +1,35 @@
+[
+  {
+    "model": "courses.category",
+    "pk": 1,
+    "fields": {
+      "name": "Programming",
+      "slug": "programming",
+      "description": "Programming and software development courses"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 1,
+    "fields": {
+      "title": "Python for Beginners",
+      "description": "Learn Python programming from scratch. Perfect for beginners who want to start their coding journey.",
+      "instructor": 1,
+      "price": "1500.00",
+      "category": 1,
+      "is_published": true
+    }
+  },
+  {
+    "model": "courses.video",
+    "pk": 1,
+    "fields": {
+      "course": 1,
+      "title": "Introduction to Python",
+      "description": "Demo video: Introduction to Python",
+      "video_file": "videos/demo_placeholder.mp4",
+      "duration": 15,
+      "order_number": 1
+    }
+  }
+]

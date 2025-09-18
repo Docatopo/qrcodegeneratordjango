@@ -1,0 +1,182 @@
+{% extends 'base/base.html' %}
+{% block title %}Pricing - EduPlatform{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-16 relative overflow-hidden">
+  <!-- Background Elements -->
+  <div class="absolute inset-0">
+    <div class="absolute top-10 right-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl"></div>
+  </div>
+  
+  <div class="max-w-6xl mx-auto px-4 relative">
+    <div class="text-center mb-16">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        <span class="gradient-text">Choose Your Plan</span>
+      </h1>
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-4">
+        Start your learning journey with flexible pricing options
+      </p>
+      <div class="flex items-center justify-center space-x-3">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/M-PESA_LOGO-01.svg/512px-M-PESA_LOGO-01.svg.png" alt="M-Pesa" class="h-8">
+        <span class="text-green-400 font-semibold">Pay securely with M-Pesa</span>
+      </div>
+    </div>
+    
+    <!-- Pricing Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Free Plan -->
+      <div class="glass-dark rounded-2xl p-8 border border-white/10 hover:border-white/20 transition-all duration-300 relative">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white mb-2">Free</h2>
+          <p class="text-gray-400 mb-4">Perfect for getting started</p>
+          <div class="mb-6">
+            <span class="text-4xl font-bold text-white">KES 0</span>
+            <span class="text-gray-400 ml-2">forever</span>
+          </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="space-y-4 mb-8">
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Access to free preview videos</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Basic progress tracking</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Community access</span>
+          </div>
+        </div>
+        
+        <a href="/accounts/signup/" class="block text-center glass border-2 border-white/20 text-white px-6 py-3 rounded-xl font-semibold hover:border-white/40 transition-all duration-300 hover:scale-105">
+          Get Started Free
+        </a>
+      </div>
+      
+      <!-- Premium Plan -->
+      <div class="glass-dark rounded-2xl p-8 border-2 border-green-500/50 hover:border-green-500/70 transition-all duration-300 relative transform scale-105">
+        <!-- Popular Badge -->
+        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+          <span class="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-2 rounded-full text-sm font-semibold">
+            Most Popular
+          </span>
+        </div>
+        
+        <div class="mb-8 pt-4">
+          <h2 class="text-2xl font-bold text-white mb-2">Premium</h2>
+          <p class="text-gray-400 mb-4">Everything you need to learn</p>
+          <div class="mb-6">
+            <span class="text-4xl font-bold gradient-text">KES {{ premium_price|default:"999" }}</span>
+            <span class="text-gray-400 ml-2">/month</span>
+          </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="space-y-4 mb-8">
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Access to all video content</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Full progress tracking</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Certificates of completion</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Priority support</span>
+          </div>
+        </div>
+        
+        <a href="/payments/subscribe/premium/" class="block text-center bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-3 rounded-xl font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-green-500/25">
+          Subscribe with M-Pesa
+        </a>
+      </div>
+      
+      <!-- Pro Plan -->
+      <div class="glass-dark rounded-2xl p-8 border border-white/10 hover:border-white/20 transition-all duration-300 relative">
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-white mb-2">Pro</h2>
+          <p class="text-gray-400 mb-4">For serious learners</p>
+          <div class="mb-6">
+            <span class="text-4xl font-bold text-white">KES {{ pro_price|default:"1499" }}</span>
+            <span class="text-gray-400 ml-2">/month</span>
+          </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="space-y-4 mb-8">
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Everything in Premium</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">HD video downloads</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Offline learning</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+            </svg>
+            <span class="text-gray-300">Exclusive webinars</span>
+          </div>
+        </div>
+        
+        <a href="/payments/subscribe/pro/" class="block text-center bg-gradient-to-r from-gray-700 to-gray-800 text-white px-6 py-3 rounded-xl font-semibold hover:from-gray-800 hover:to-gray-900 transition-all duration-300 hover:scale-105">
+          Subscribe with M-Pesa
+        </a>
+      </div>
+    </div>
+    
+    <!-- M-Pesa Info -->
+    <div class="mt-16 text-center">
+      <div class="glass-dark rounded-2xl p-8 border border-white/10 max-w-2xl mx-auto">
+        <div class="flex items-center justify-center mb-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/M-PESA_LOGO-01.svg/512px-M-PESA_LOGO-01.svg.png" alt="M-Pesa" class="h-10">
+        </div>
+        <h3 class="text-xl font-semibold text-white mb-3">Secure M-Pesa Payments</h3>
+        <div class="space-y-2 text-gray-400">
+          <p>• All payments are processed securely through M-Pesa</p>
+          <p>• Supported: Safaricom M-Pesa (Kenya)</p>
+          <p>• Instant activation after successful payment</p>
+          <p>• Cancel anytime, no long-term commitments</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

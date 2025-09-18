@@ -1,0 +1,41 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+
+{% block head_title %}{% trans "Sign Out" %}{% endblock head_title %}
+
+{% block inner_content %}
+<!-- Header Section -->
+<section class="py-12 relative">
+  <div class="max-w-2xl mx-auto px-4 relative">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="gradient-text">Sign Out</span>
+      </h1>
+      <p class="text-xl text-gray-400 max-w-lg mx-auto">
+        Are you sure you want to sign out?
+      </p>
+    </div>
+    
+    <!-- Logout Form -->
+    <div class="glass-dark rounded-2xl p-8 border border-white/10 max-w-md mx-auto">
+      <form method="post" action="{% url 'account_logout' %}">
+        {% csrf_token %}
+        <p class="text-gray-300 mb-6 text-center">
+          {% trans 'Are you sure you want to sign out?' %}
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button type="submit" class="flex-1 bg-gradient-to-r from-red-600 to-orange-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-red-700 hover:to-orange-700 transition-all duration-300 hover:scale-105">
+            {% trans 'Sign Out' %}
+          </button>
+          
+          <a href="{% url 'courses:landing' %}" class="flex-1 text-center glass border-2 border-white/20 text-white py-3 px-4 rounded-xl font-semibold hover:border-white/40 transition-all duration-300 hover:scale-105">
+            {% trans 'Cancel' %}
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock inner_content %}

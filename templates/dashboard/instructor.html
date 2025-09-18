@@ -1,0 +1,32 @@
+{% extends 'base/base.html' %}
+{% block title %}Instructor Dashboard{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <h1 class="text-3xl font-bold">Instructor Dashboard</h1>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+    <div class="bg-white border rounded p-4">
+      <div class="text-sm text-gray-500">Total revenue</div>
+      <div class="text-3xl font-bold">KES {{ revenue }}</div>
+    </div>
+    <div class="bg-white border rounded p-4">
+      <div class="text-sm text-gray-500">Courses</div>
+      <div class="text-3xl font-bold">{{ courses|length }}</div>
+    </div>
+    <div class="bg-white border rounded p-4">
+      <div class="text-sm text-gray-500">Videos</div>
+      <div class="text-3xl font-bold">{{ views }}</div>
+    </div>
+  </div>
+  <h2 class="text-xl font-semibold mt-8">My Courses</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+    {% for c in courses %}
+    <div class="bg-white border rounded p-4">
+      <h3 class="font-semibold">{{ c.title }}</h3>
+      <div class="text-sm text-gray-600">Enrollments: {{ c.enroll_count }}</div>
+    </div>
+    {% empty %}
+    <p>No courses.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.db.sqlite3
+/media/
+/static/
+/.venv/
+/.idea/
+/.vscode/
+node_modules

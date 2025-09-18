@@ -1,0 +1,19 @@
+{
+  "name": "eduplatform",
+  "version": "1.0.0",
+  "description": "A Django 5-based educational video platform with subscriptions and one-time purchases via M-Pesa. Features secure streaming with signed URLs, dashboards for students and instructors, reviews, comments, progress tracking, and basic analytics.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-css": "npx tailwindcss -i ./static/css/input.css -o ./static/css/output.css",
+    "watch-css": "npx tailwindcss -i ./static/css/input.css -o ./static/css/output.css --watch",
+    "build-css-prod": "npx tailwindcss -i ./static/css/input.css -o ./static/css/output.css --minify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

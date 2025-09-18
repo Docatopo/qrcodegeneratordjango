@@ -1,0 +1,48 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+
+{% block head_title %}{% trans "Confirm Email Address" %}{% endblock head_title %}
+
+{% block inner_content %}
+<!-- Header Section -->
+<section class="py-12 relative">
+  <div class="max-w-2xl mx-auto px-4 relative">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="gradient-text">Email Confirmed</span>
+      </h1>
+    </div>
+    
+    <!-- Success Message -->
+    <div class="glass-dark rounded-2xl p-8 border border-white/10 max-w-md mx-auto">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        
+        <h2 class="text-2xl font-bold text-white mb-4">
+          {% trans "Email Confirmed" %}
+        </h2>
+        
+        <p class="text-gray-300 mb-6">
+          {% if user_display %}
+            {% blocktrans with user_display=user_display %}You have confirmed that <a href="mailto:{{ email }}" class="text-blue-400 hover:text-blue-300">{{ email }}</a> is an email address for user {{ user_display }}.{% endblocktrans %}
+          {% else %}
+            {% trans "Your email address has been confirmed." %}
+          {% endif %}
+        </p>
+        
+        <a href="{% url 'account_login' %}" class="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 hover:scale-105">
+          <span>Sign In</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock inner_content %}

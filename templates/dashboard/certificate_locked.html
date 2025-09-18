@@ -1,0 +1,85 @@
+{% extends 'base/base.html' %}
+{% block title %}Certificate Locked{% endblock %}
+{% block content %}
+
+<!-- Certificate Locked Section -->
+<section class="min-h-screen flex items-center justify-center py-16 relative">
+  <div class="max-w-2xl mx-auto px-4 text-center">
+    <!-- Certificate Icon -->
+    <div class="glass-dark rounded-2xl p-12 border border-white/10">
+      <div class="w-24 h-24 mx-auto mb-8 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 rounded-full flex items-center justify-center">
+        <svg class="w-12 h-12 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+      </div>
+      
+      <h1 class="text-4xl font-bold mb-4">
+        <span class="gradient-text">Certificate Locked</span>
+      </h1>
+      
+      <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+        Complete all course videos to unlock your certificate of completion for 
+        <span class="text-blue-400 font-semibold">{{ course.title }}</span>
+      </p>
+      
+      <!-- Progress Information -->
+      <div class="glass rounded-xl p-6 border border-orange-500/20 mb-8">
+        <div class="flex items-center justify-center space-x-2 mb-3">
+          <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <h3 class="text-orange-400 font-semibold">Course Progress</h3>
+        </div>
+        <p class="text-gray-300">
+          Watch all course videos to earn your certificate and showcase your new skills!
+        </p>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/course/{{ course.id }}/" class="group bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover:scale-105">
+          <span class="flex items-center space-x-2">
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Continue Course</span>
+          </span>
+        </a>
+        
+        <a href="/courses/" class="group glass border border-white/20 text-white px-8 py-4 rounded-xl font-semibold hover:border-white/40 transition-all duration-300 hover:scale-105">
+          <span class="flex items-center space-x-2">
+            <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+            </svg>
+            <span>Browse All Courses</span>
+          </span>
+        </a>
+      </div>
+      
+      <!-- Benefits Section -->
+      <div class="mt-12 pt-8 border-t border-white/10">
+        <h3 class="text-lg font-semibold text-white mb-4">What you'll get with your certificate:</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="flex items-center space-x-2 text-gray-300">
+            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+            <span>Proof of course completion</span>
+          </div>
+          <div class="flex items-center space-x-2 text-gray-300">
+            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+            <span>Shareable credential</span>
+          </div>
+          <div class="flex items-center space-x-2 text-gray-300">
+            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+            <span>Professional recognition</span>
+          </div>
+          <div class="flex items-center space-x-2 text-gray-300">
+            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+            <span>Career advancement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

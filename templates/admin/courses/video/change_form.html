@@ -1,0 +1,93 @@
+{% extends "admin/change_form.html" %}
+
+{% block field_sets %}
+    {% for fieldset in adminform %}
+        {% if fieldset.name %}
+            <div class="module aligned">
+                <h2>{{ fieldset.name }}</h2>
+        {% endif %}
+        
+        {% for line in fieldset %}
+            <div class="form-row{% if line.fields|length == 1 and line.errors %} errors{% endif %}{% for field in line %}{% if field.field.name %} field-{{ field.field.name }}{% endif %}{% endfor %}">
+                {% for field in line %}
+                    <div{% if not line.fields|length == 1 %} class="fieldBox{% if field.field.name %} field-{{ field.field.name }}{% endif %}{% if not field.is_readonly and field.errors %} errors{% endif %}"{% endif %}>
+                        {% if not line.fields|length == 1 and not field.is_readonly %}{{ field.errors }}{% endif %}
+                        {% if field.is_checkbox %}
+                            {{ field.field }}{{ field.label_tag }}
+                        {% else %}
+                            {{ field.label_tag }}
+                            {% if field.is_readonly %}
+                                <div class="readonly">{{ field.contents }}</div>
+                            {% else %}
+                                {{ field.field }}
+                                {% if field.field.name == 'video_file' %}
+                                    <div class="help">
+                                        <p>Upload a video file. Supported formats: MP4, MOV, AVI, WMV. Max size: 1GB.</p>
+                                        <p>After upload, the video will be automatically transcoded to multiple resolutions.</p>
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        {% endif %}
+                        {% if line.fields|length == 1 %}{{ line.errors }}{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        
+        {% if fieldset.name %}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endblock %}
+
+{% block after_related_objects %}
+<div class="module aligned">
+    <h2>Video Processing</h2>
+    <div class="form-row">
+        <div>
+            <p><strong>Video Processing Status:</strong></p>
+            {% if original.video_480p or original.video_720p or original.video_1080p %}
+                <ul>
+                    {% if original.video_480p %}
+                        <li style="color: green;">✓ 480p version available</li>
+                    {% else %}
+                        <li style="color: orange;">○ 480p version processing</li>
+                    {% endif %}
+                    
+                    {% if original.video_720p %}
+                        <li style="color: green;">✓ 720p version available</li>
+                    {% else %}
+                        <li style="color: orange;">○ 720p version processing</li>
+                    {% endif %}
+                    
+                    {% if original.video_1080p %}
+                        <li style="color: green;">✓ 1080p version available</li>
+                    {% else %}
+                        <li style="color: orange;">○ 1080p version processing</li>
+                    {% endif %}
+                </ul>
+            {% else %}
+                <p>Video is being processed. This may take a few minutes.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-row.field-video_file .help {
+        margin-top: 5px;
+        padding: 10px;
+        background-color: #f0f8ff;
+        border-left: 4px solid #4CAF50;
+        font-size: 13px;
+    }
+    
+    .form-row.field-video_file .help p {
+        margin: 0 0 5px 0;
+    }
+    
+    .form-row.field-video_file .help p:last-child {
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}

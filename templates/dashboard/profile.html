@@ -1,0 +1,128 @@
+{% extends 'base/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Profile - EduPlatform{% endblock %}
+{% block content %}
+
+<!-- Profile Section -->
+<section class="py-12 relative">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-white mb-2">My Profile</h1>
+      <p class="text-gray-400">Manage your account information and preferences</p>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Profile Card -->
+      <div class="lg:col-span-1">
+        <div class="glass-dark rounded-2xl p-6 border border-white/10">
+          <div class="text-center mb-6">
+            {% if user.profile_picture %}
+              <img src="{{ user.profile_picture.url }}" alt="Profile Picture" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover">
+            {% else %}
+              <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-semibold text-white">
+                {{ user.first_name|first|default:user.email|first|upper }}
+              </div>
+            {% endif %}
+            <h2 class="text-xl font-bold text-white">{{ user.get_full_name|default:user.email }}</h2>
+            <p class="text-gray-400">{{ user.email }}</p>
+            <span class="glass px-3 py-1 rounded-full text-xs font-medium mt-2 inline-block {% if user.subscription_status == 'premium' %}text-blue-400{% elif user.subscription_status == 'pro' %}text-purple-400{% else %}text-gray-400{% endif %}">
+              {{ user.get_subscription_status_display }}
+            </span>
+          </div>
+          
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Member since:</span>
+              <span class="text-white">{{ user.date_joined|date:"M Y" }}</span>
+            </div>
+            {% if user.subscription_end_date %}
+            <div class="flex justify-between">
+              <span class="text-gray-400">Subscription ends:</span>
+              <span class="text-white">{{ user.subscription_end_date|date:"M j, Y" }}</span>
+            </div>
+            {% endif %}
+            <div class="flex justify-between">
+              <span class="text-gray-400">User type:</span>
+              <span class="text-white">{{ user.get_user_type_display }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Profile Form -->
+      <div class="lg:col-span-2">
+        <div class="glass-dark rounded-2xl p-6 border border-white/10">
+          <h2 class="text-xl font-bold text-white mb-6">Edit Profile</h2>
+          
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label class="block text-gray-300 text-sm font-medium mb-2">First Name</label>
+                {{ form.first_name }}
+              </div>
+              
+              <div>
+                <label class="block text-gray-300 text-sm font-medium mb-2">Last Name</label>
+                {{ form.last_name }}
+              </div>
+            </div>
+            
+            <div class="mb-6">
+              <label class="block text-gray-300 text-sm font-medium mb-2">Email</label>
+              <input type="email" value="{{ user.email }}" class="w-full bg-transparent text-white placeholder-gray-400 px-4 py-3 border border-white/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" disabled>
+              <p class="text-gray-500 text-xs mt-1">Email cannot be changed</p>
+            </div>
+            
+            <div class="mb-6">
+              <label class="block text-gray-300 text-sm font-medium mb-2">Phone Number</label>
+              {{ form.phone_number }}
+            </div>
+            
+            <div class="mb-6">
+              <label class="block text-gray-300 text-sm font-medium mb-2">Profile Picture</label>
+              {{ form.profile_picture }}
+              <p class="text-gray-500 text-xs mt-1">JPG, PNG, or GIF. Max size: 5MB</p>
+            </div>
+            
+            <div class="flex justify-end">
+              <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover:scale-105">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  input[type="text"], input[type="email"], input[type="tel"], input[type="file"] {
+    width: 100%;
+    background: transparent;
+    color: white;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.2s ease;
+  }
+  
+  input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+  }
+  
+  input[type="file"] {
+    padding: 10px 16px;
+  }
+  
+  ::placeholder {
+    color: #9ca3af;
+  }
+</style>
+
+{% endblock %}
